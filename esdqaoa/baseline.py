@@ -57,10 +57,11 @@ def _build_qubo(problem, phi, lam_b, lam_d, budget=None, slack_bits=None):
                       - (1 - phi) * problem.costs[i])
 
     # dependency penalties: lam_d * x_j (1 - x_i) = lam_d x_j - lam_d x_i x_j
+    # distinct names: `b` holds the budget and is used again below
     for (i, j) in problem.dependencies:
         coeff[j] += lam_d
-        a, b = min(i, j), max(i, j)
-        Q[a, b] += -lam_d
+        lo, hi = min(i, j), max(i, j)
+        Q[lo, hi] += -lam_d
 
     # budget penalty: lam_b * (sum a_v z_v - B)^2 with a = costs + slack powers
     a = np.zeros(n)
